@@ -1,5 +1,6 @@
 import mapboxgl from 'mapbox-gl';
-import { type ButtonConfig, type ButtonGroupConfig, EventHelper, type EventStore, Panel, type PanelConfig, type StoreListeners, StringHelper, TimeAxis, Toast, type WidgetConfig } from '@bryntum/schedulerpro';
+import { type ButtonConfig, type ButtonGroupConfig, EventHelper, Panel, type PanelConfig, type StoreListeners, StringHelper, Toast, type WidgetConfig } from '@bryntum/core-enterprise';
+import { type EventStore, TimeAxis } from '@bryntum/scheduler-enterprise';
 import type { MarkerConfig, PopupConfig, constructParams } from './Types';
 import type Task from './Task';
 

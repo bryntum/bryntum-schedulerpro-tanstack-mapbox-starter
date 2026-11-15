@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
-import { type DateField, DateHelper, type SchedulerPro as SchedulerProInstance, type SlideToggle, type Splitter } from '@bryntum/schedulerpro';
-import { type BryntumSchedulerPro, BryntumSchedulerProProjectModel, BryntumSplitter } from '@bryntum/schedulerpro-react';
+import { type DateField, DateHelper, type SlideToggle, type Splitter } from '@bryntum/core-enterprise';
+import { type Scheduler as SchedulerProInstance } from '@bryntum/scheduler-enterprise';
+import { BryntumSplitter } from '@bryntum/core-react-enterprise';
+import { type BryntumScheduler, BryntumSchedulerProjectModel } from '@bryntum/scheduler-react-enterprise';
 import SchedulerPro from '@/components/SchedulerPro';
 import { UnplannedTasksTable } from '@/components/UnplannedTasksTable';
 import MapPanel from '@/lib/MapPanel';
 import Task from '@/lib/Task';
 
-import '@bryntum/schedulerpro/fontawesome/css/fontawesome.css';
-import '@bryntum/schedulerpro/fontawesome/css/solid.css';
-import '@bryntum/schedulerpro/schedulerpro.css';
-import '@bryntum/schedulerpro/svalbard-light.css';
+import '@bryntum/core-enterprise/fontawesome/css/fontawesome.css';
+import '@bryntum/core-enterprise/fontawesome/css/solid.css';
+import '@bryntum/scheduler-enterprise/scheduler.css';
+import '@bryntum/scheduler-enterprise/svalbard-light.css';
 
 export const Route = createFileRoute('/scheduler')({
     component : Scheduler,
@@ -19,8 +21,8 @@ export const Route = createFileRoute('/scheduler')({
 });
 
 function Scheduler() {
-    const schedulerproRef = useRef<BryntumSchedulerPro>(null);
-    const projectRef = useRef<BryntumSchedulerProProjectModel>(null);
+    const schedulerproRef = useRef<BryntumScheduler>(null);
+    const projectRef = useRef<BryntumSchedulerProjectModel>(null);
     const [schedulerInstance, setSchedulerInstance] = useState<SchedulerProInstance>();
     const [unplannedSplitter, setUnplannedSplitter] = useState<Splitter>();
     const [tableCollapsed, setTableCollapsed] = useState(false);
@@ -156,7 +158,7 @@ function Scheduler() {
     return (
         <>
             {/* Project model with data loading */}
-            <BryntumSchedulerProProjectModel
+            <BryntumSchedulerProjectModel
                 ref={projectRef}
                 autoLoad={true}
                 loadUrl="data/data.json"

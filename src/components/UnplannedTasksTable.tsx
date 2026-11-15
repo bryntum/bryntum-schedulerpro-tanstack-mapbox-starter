@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { rankItem } from '@tanstack/match-sorter-utils';
 import {  type ColumnDef,  type FilterFn,flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table';
-import type { SchedulerPro } from '@bryntum/schedulerpro';
+import type { Scheduler } from '@bryntum/scheduler-enterprise';
 import { type UnplannedTask, useUnplannedTasks } from '@/hooks/useUnplannedTasks';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { TableDragHelper } from '@/lib/TableDragHelper';
 
 interface UnplannedTasksTableProps {
-    scheduler: SchedulerPro | null | undefined;
+    scheduler: Scheduler | null | undefined;
     collapsed?: boolean;
 }
 

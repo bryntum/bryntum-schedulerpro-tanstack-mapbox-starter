@@ -1,4 +1,5 @@
-import type { EventStore, PanelConfig, PanelListeners, ResourceModel, TimeAxis } from '@bryntum/schedulerpro';
+import type { PanelConfig, PanelListeners } from '@bryntum/core-enterprise';
+import type { EventStore, ResourceModel, TimeAxis } from '@bryntum/scheduler-enterprise';
 
 import type Task from './Task';
 

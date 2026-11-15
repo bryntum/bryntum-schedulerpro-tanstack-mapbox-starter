@@ -1,9 +1,9 @@
-import { StringHelper } from '@bryntum/schedulerpro';
+import { StringHelper } from '@bryntum/core-enterprise';
 import type Task from './lib/Task';
-import type { BryntumSchedulerProProps } from '@bryntum/schedulerpro-react';
+import type { BryntumSchedulerProps } from '@bryntum/scheduler-react-enterprise';
 import './lib/AddressSearchField';
 
-export const schedulerproProps: BryntumSchedulerProProps = {
+export const schedulerproProps: BryntumSchedulerProps = {
     startDate    : new Date(2025, 11, 1, 8),
     endDate      : new Date(2025, 11, 1, 20),
     flex         : 8,
