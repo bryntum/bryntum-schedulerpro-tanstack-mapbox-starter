@@ -3,7 +3,7 @@ import type Task from './lib/Task';
 import type { BryntumSchedulerProps } from '@bryntum/scheduler-react-enterprise';
 import './lib/AddressSearchField';
 
-export const schedulerproProps: BryntumSchedulerProps = {
+export const schedulerProps: BryntumSchedulerProps = {
     startDate    : new Date(2025, 11, 1, 8),
     endDate      : new Date(2025, 11, 1, 20),
     flex         : 8,
