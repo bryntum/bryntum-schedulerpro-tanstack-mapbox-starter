@@ -13,8 +13,10 @@
     "check": "prettier --write . && eslint --fix"
   },
   "dependencies": {
-    "@bryntum/schedulerpro": "^7.0.0-beta.1",
-    "@bryntum/schedulerpro-react": "^7.0.0-beta.1",
+    "@bryntum/core-enterprise": "^8.0.1",
+    "@bryntum/core-react-enterprise": "^8.0.1",
+    "@bryntum/scheduler-enterprise": "^8.0.1",
+    "@bryntum/scheduler-react-enterprise": "^8.0.1",
     "@faker-js/faker": "^10.0.0",
     "@tailwindcss/vite": "^4.0.6",
     "@tanstack/match-sorter-utils": "^8.19.4",

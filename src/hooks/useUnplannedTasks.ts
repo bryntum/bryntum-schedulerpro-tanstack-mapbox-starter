@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { SchedulerPro } from '@bryntum/schedulerpro';
+import type { ProjectModel, Scheduler } from '@bryntum/scheduler-enterprise';
 
 export interface UnplannedTask {
     id: string | number;
@@ -16,16 +16,16 @@ export interface UnplannedTask {
 }
 
 /**
- * Hook to filter unscheduled tasks from Bryntum Scheduler Pro's event store
+ * Hook to filter unscheduled tasks from Bryntum Scheduler's event store
  *
  */
-export function useUnplannedTasks(scheduler: SchedulerPro | null | undefined) {
+export function useUnplannedTasks(scheduler: Scheduler | null | undefined) {
     const [tasks, setTasks] = useState<Array<UnplannedTask>>([]);
 
     useEffect(() => {
         if (!scheduler) return;
 
-        const { project } = scheduler;
+        const project = scheduler.project as ProjectModel;
 
         // Events without assignments are unscheduled
         const filterUnplannedTasks = () => {

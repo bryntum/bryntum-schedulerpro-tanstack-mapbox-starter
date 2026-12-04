@@ -1,4 +1,4 @@
-import { type AjaxStoreConfig, type CollectionFilter, Combo, type ComboConfig } from '@bryntum/schedulerpro';
+import { type AjaxStoreConfig, type CollectionFilter, Combo, type ComboConfig } from '@bryntum/core-enterprise';
 import Address from './Address';
 
 // A custom remote search field, querying OpenStreetMap for addresses.

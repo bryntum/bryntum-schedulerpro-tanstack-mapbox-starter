@@ -1,4 +1,4 @@
-import { DomHelper, DragHelper, StringHelper } from '@bryntum/schedulerpro';
+import { DomHelper, DragHelper, StringHelper } from '@bryntum/core-enterprise';
 
 export class TableDragHelper extends DragHelper {
     scheduler: any;
