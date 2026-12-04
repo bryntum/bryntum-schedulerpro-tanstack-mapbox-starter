@@ -9,7 +9,7 @@ export const Route = createFileRoute('/scheduler')({
 function Scheduler() {
     return (
         <div>
-            TODO: Add Scheduler Pro
+            TODO: Add Scheduler
         </div>
     );
 }
