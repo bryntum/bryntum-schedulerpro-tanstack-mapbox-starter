@@ -1,4 +1,4 @@
-import { Model } from '@bryntum/schedulerpro';
+import { Model } from '@bryntum/core-enterprise';
 
 // The data model for a task address
 export default class Address extends Model {

@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
-import { type DateField, DateHelper, type SchedulerPro as SchedulerProInstance, type SlideToggle, type Splitter } from '@bryntum/schedulerpro';
-import { type BryntumSchedulerPro, BryntumSchedulerProProjectModel, BryntumSplitter } from '@bryntum/schedulerpro-react';
-import SchedulerPro from '@/components/SchedulerPro';
+import { type DateField, DateHelper, type SlideToggle, type Splitter } from '@bryntum/core-enterprise';
+import { type Scheduler as SchedulerInstance } from '@bryntum/scheduler-enterprise';
+import { BryntumSplitter } from '@bryntum/core-react-enterprise';
+import { type BryntumScheduler, BryntumSchedulerProjectModel } from '@bryntum/scheduler-react-enterprise';
+import TaskScheduler from '@/components/TaskScheduler';
 import { UnplannedTasksTable } from '@/components/UnplannedTasksTable';
 import MapPanel from '@/lib/MapPanel';
 import Task from '@/lib/Task';
 
-import '@bryntum/schedulerpro/fontawesome/css/fontawesome.css';
-import '@bryntum/schedulerpro/fontawesome/css/solid.css';
-import '@bryntum/schedulerpro/schedulerpro.css';
-import '@bryntum/schedulerpro/svalbard-light.css';
+import '@bryntum/core-enterprise/fontawesome/css/fontawesome.css';
+import '@bryntum/core-enterprise/fontawesome/css/solid.css';
+import '@bryntum/scheduler-enterprise/scheduler.css';
+import '@bryntum/scheduler-enterprise/svalbard-light.css';
 
 export const Route = createFileRoute('/scheduler')({
     component : Scheduler,
@@ -19,9 +21,9 @@ export const Route = createFileRoute('/scheduler')({
 });
 
 function Scheduler() {
-    const schedulerproRef = useRef<BryntumSchedulerPro>(null);
-    const projectRef = useRef<BryntumSchedulerProProjectModel>(null);
-    const [schedulerInstance, setSchedulerInstance] = useState<SchedulerProInstance>();
+    const schedulerRef = useRef<BryntumScheduler>(null);
+    const projectRef = useRef<BryntumSchedulerProjectModel>(null);
+    const [schedulerInstance, setSchedulerInstance] = useState<SchedulerInstance>();
     const [unplannedSplitter, setUnplannedSplitter] = useState<Splitter>();
     const [tableCollapsed, setTableCollapsed] = useState(false);
     const [mapPanel, setMapPanel] = useState<MapPanel>();
@@ -44,7 +46,7 @@ function Scheduler() {
 
     // Event handler: marker click from map
     const onMarkerClick = async({ eventRecord }: { eventRecord: Task }) => {
-        const scheduler = schedulerproRef.current?.instance;
+        const scheduler = schedulerRef.current?.instance;
         if (!scheduler) return;
 
         if (eventRecord.resources.length > 0) {
@@ -55,7 +57,7 @@ function Scheduler() {
 
     // Define event handlers for toolbar widgets
     const onDateFieldChange = ({ value, userAction }: { value: Date; userAction: boolean }) => {
-        const scheduler = schedulerproRef.current?.instance;
+        const scheduler = schedulerRef.current?.instance;
         if (userAction && scheduler) {
             const startTime = DateHelper.add(value, 8, 'hour');
             const endTime = DateHelper.add(value, 20, 'hour');
@@ -64,7 +66,7 @@ function Scheduler() {
     };
 
     const onFilterChange = ({ value }: { value: string }) => {
-        const scheduler = schedulerproRef.current?.instance;
+        const scheduler = schedulerRef.current?.instance;
         if (scheduler) {
             const escapedValue = value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
             scheduler.eventStore.filter({
@@ -75,7 +77,7 @@ function Scheduler() {
     };
 
     const onNewEventClick = () => {
-        const scheduler = schedulerproRef.current?.instance;
+        const scheduler = schedulerRef.current?.instance;
         const project = projectRef.current?.instance;
         if (scheduler && project) {
             const newTask = new (project.eventStore.modelClass as typeof Task)({
@@ -91,7 +93,7 @@ function Scheduler() {
 
     const onUnplannedSplitterToggle = ({ eventName }: { eventName: string }): void => {
         const newValue = eventName === 'splitterCollapseClick';
-        const slideToggle = schedulerproRef.current?.instance?.widgetMap['toggleUnscheduled'] as SlideToggle;
+        const slideToggle = schedulerRef.current?.instance?.widgetMap['toggleUnscheduled'] as SlideToggle;
         if (slideToggle) {
             slideToggle.value = newValue;
         }
@@ -110,15 +112,15 @@ function Scheduler() {
 
     // Initialize components when both scheduler and project are ready
     useEffect(() => {
-        const schedulerPro = schedulerproRef.current?.instance,
+        const scheduler = schedulerRef.current?.instance,
             project = projectRef.current?.instance;
 
-        if (schedulerPro && project) {
+        if (scheduler && project) {
 
             // Wire events to widgets
-            const widgetMap = schedulerPro.widgetMap;
+            const widgetMap = scheduler.widgetMap;
 
-            (widgetMap['dateField'] as DateField).value = schedulerPro.startDate;
+            (widgetMap['dateField'] as DateField).value = scheduler.startDate;
             widgetMap['dateField'].on('change', onDateFieldChange);
 
             widgetMap['newEventButton'].on('click', onNewEventClick);
@@ -128,7 +130,7 @@ function Scheduler() {
             (widgetMap['toggleUnscheduled'] as SlideToggle).value = true;
             widgetMap['toggleUnscheduled'].on('change', onToggleUnscheduled);
 
-            setSchedulerInstance(schedulerPro);
+            setSchedulerInstance(scheduler);
 
             // Create MapPanel with 20% width (flex: 2 vs scheduler's flex: 8 = 20%)
             const mapPanelInstance = new MapPanel({
@@ -137,8 +139,8 @@ function Scheduler() {
                 flex        : 2,
                 collapsible : true,
                 header      : false,
-                eventStore  : schedulerPro.eventStore,
-                timeAxis    : schedulerPro.timeAxis,
+                eventStore  : scheduler.eventStore,
+                timeAxis    : scheduler.timeAxis,
                 listeners   : {
                     markerclick : onMarkerClick
                 }
@@ -156,7 +158,7 @@ function Scheduler() {
     return (
         <>
             {/* Project model with data loading */}
-            <BryntumSchedulerProProjectModel
+            <BryntumSchedulerProjectModel
                 ref={projectRef}
                 autoLoad={true}
                 loadUrl="data/data.json"
@@ -167,8 +169,8 @@ function Scheduler() {
             <div className="demo-app">
                 {/* Top row: Scheduler + Map */}
                 <div id="content" className="b-side-by-side">
-                    <SchedulerPro
-                        ref={schedulerproRef}
+                    <TaskScheduler
+                        ref={schedulerRef}
                         project={projectRef}
                         onEventClick={onEventClick}
                         onAfterEventSave={onAfterEventSave}
