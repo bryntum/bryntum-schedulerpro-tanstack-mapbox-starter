@@ -1,4 +1,4 @@
-# Location-based scheduler with Bryntum Scheduler Pro, TanStack Table, Shadcn UI, and Mapbox
+# Location-based scheduler with Bryntum Scheduler, TanStack Table, Shadcn UI, and Mapbox
 
 
 Install the dependencies using the following command:

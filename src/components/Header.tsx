@@ -194,7 +194,7 @@ export default function Header() {
                         }}
                     >
                         <Table size={20} />
-                        <span className="font-medium">Bryntum Scheduler Pro with TanStack Table</span>
+                        <span className="font-medium">Bryntum Scheduler with TanStack Table</span>
                     </Link>
                 </nav>
             </aside>

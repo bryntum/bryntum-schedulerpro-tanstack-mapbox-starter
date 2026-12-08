@@ -1,5 +1,5 @@
 {
-  "projectName": "bryntum-schedulerpro-tanstack-table-mapbox-starter",
+  "projectName": "bryntum-scheduler-tanstack-table-mapbox-starter",
   "mode": "file-router",
   "typescript": true,
   "tailwind": true,
